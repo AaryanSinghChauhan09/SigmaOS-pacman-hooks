@@ -4,13 +4,13 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Pacman hooks component for SigmaOS"
-upstream = []
+upstream = ["https://github.com/archlinux/pacman"]
 
 [contract]
-provides = ["component"]
+provides = ["hook-parse", "trigger-match", "exec-plan"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
+test_evidence = "cargo test: 6 tests pass (hook parse, trigger match, exec plan)"
 next_milestone = "Hardware and runtime integration"
