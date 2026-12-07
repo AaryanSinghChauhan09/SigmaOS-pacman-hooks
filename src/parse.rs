@@ -23,7 +23,13 @@ use crate::hook::{Hook, HookAction, HookTrigger, Operation, TriggerType};
 /// Parse a single `.hook` file.
 pub fn parse_hook_file(path: &Path) -> Result<Hook, HookError> {
     let text = std::fs::read_to_string(path)?;
-    parse_hook_text(&text, path.file_name().unwrap_or_default().to_string_lossy().as_ref())
+    parse_hook_text(
+        &text,
+        path.file_name()
+            .unwrap_or_default()
+            .to_string_lossy()
+            .as_ref(),
+    )
 }
 
 /// Parse hook file contents.
@@ -48,12 +54,12 @@ pub fn parse_hook_text(text: &str, name: &str) -> Result<Hook, HookError> {
             }
         }
     }
-    let trigger_sec = sections.get("Trigger").ok_or_else(|| {
-        HookError::InvalidHook(format!("{name}: missing [Trigger]"))
-    })?;
-    let action_sec = sections.get("Action").ok_or_else(|| {
-        HookError::InvalidHook(format!("{name}: missing [Action]"))
-    })?;
+    let trigger_sec = sections
+        .get("Trigger")
+        .ok_or_else(|| HookError::InvalidHook(format!("{name}: missing [Trigger]")))?;
+    let action_sec = sections
+        .get("Action")
+        .ok_or_else(|| HookError::InvalidHook(format!("{name}: missing [Action]")))?;
 
     // Operations can be comma-separated or repeated.
     let ops_str = trigger_sec.get("Operation").cloned().unwrap_or_default();
@@ -78,16 +84,19 @@ pub fn parse_hook_text(text: &str, name: &str) -> Result<Hook, HookError> {
         trigger_type,
         target: trigger_sec.get("Target").cloned(),
     };
-    let when = action_sec
-        .get("When")
-        .and_then(|w| Operation::parse(w));
+    let when = action_sec.get("When").and_then(|w| Operation::parse(w));
     let exec = action_sec
         .get("Exec")
         .map(|e| e.split_whitespace().map(|s| s.to_string()).collect())
         .unwrap_or_default();
     let depends = action_sec
         .get("Depends")
-        .map(|d| d.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect())
+        .map(|d| {
+            d.split(',')
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .collect()
+        })
         .unwrap_or_default();
     let action = HookAction {
         description: action_sec.get("Description").cloned().unwrap_or_default(),
@@ -95,7 +104,11 @@ pub fn parse_hook_text(text: &str, name: &str) -> Result<Hook, HookError> {
         exec,
         depends,
     };
-    Ok(Hook { name: name.to_string(), trigger, action })
+    Ok(Hook {
+        name: name.to_string(),
+        trigger,
+        action,
+    })
 }
 
 /// Scan a hooks directory for `*.hook` files.
@@ -139,7 +152,10 @@ mod tests {
         let text = "[Trigger]\nOperation = PreTransaction\nType = Target\nTarget = usr/share/libalpm/hooks/\n\n[Action]\nDescription = Test hook\nWhen = PreTransaction\nExec = /usr/bin/test $1\n";
         let h = parse_hook_text(text, "test.hook").unwrap();
         assert_eq!(h.trigger.operations, vec![Operation::PreTransaction]);
-        assert_eq!(h.action.exec, vec!["/usr/bin/test".to_string(), "$1".to_string()]);
+        assert_eq!(
+            h.action.exec,
+            vec!["/usr/bin/test".to_string(), "$1".to_string()]
+        );
         assert_eq!(h.action.description, "Test hook");
     }
 

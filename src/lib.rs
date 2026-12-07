@@ -18,5 +18,5 @@ pub mod trigger;
 
 pub use error::HookError;
 pub use hook::{Hook, HookAction, HookTrigger, Operation};
-pub use parse::{HookDir, parse_hook_file, parse_hook_text, scan_hooks_dir};
-pub use trigger::{TransactionEvent, matches_trigger, plan_execution};
+pub use parse::{parse_hook_file, parse_hook_text, scan_hooks_dir, HookDir};
+pub use trigger::{matches_trigger, plan_execution, TransactionEvent};

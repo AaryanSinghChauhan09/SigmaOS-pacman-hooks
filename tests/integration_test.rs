@@ -20,7 +20,11 @@ fn test_hook_lifecycle() {
 fn test_scan_dir() {
     let dir = std::env::temp_dir().join("pacman-hooks-test");
     std::fs::create_dir_all(&dir).unwrap();
-    std::fs::write(dir.join("a.hook"), "[Trigger]\nOperation = PreTransaction\n\n[Action]\nExec = /bin/true\n").unwrap();
+    std::fs::write(
+        dir.join("a.hook"),
+        "[Trigger]\nOperation = PreTransaction\n\n[Action]\nExec = /bin/true\n",
+    )
+    .unwrap();
     let hooks = scan_hooks_dir(&dir).unwrap();
     assert_eq!(hooks.len(), 1);
     let _ = std::fs::remove_dir_all(&dir);

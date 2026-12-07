@@ -131,7 +131,9 @@ mod tests {
     fn test_plan_substitution() {
         let text = "[Trigger]\nOperation = PreTransaction\n\n[Action]\nExec = /bin/echo $1\n";
         let h = parse_hook_text(text, "t.hook").unwrap();
-        let ev = TransactionEvent::PreTransaction { packages: vec!["pkg1".into()] };
+        let ev = TransactionEvent::PreTransaction {
+            packages: vec!["pkg1".into()],
+        };
         let plans = plan_execution(&[h], &ev);
         assert_eq!(plans.len(), 1);
         assert!(plans[0].argv.iter().any(|a| a.contains("pkg1")));
