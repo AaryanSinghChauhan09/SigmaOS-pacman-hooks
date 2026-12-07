@@ -1,6 +1,6 @@
 //! Trigger matching + execution planning.
 
-use crate::hook::{Hook, Operation};
+use crate::hook::Hook;
 
 /// A package-level transaction event.
 #[derive(Debug, Clone)]
@@ -108,7 +108,7 @@ fn substitute_vars(s: &str, args: &[String]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::hook::{HookTrigger, TriggerType};
+
     use crate::parse::parse_hook_text;
 
     #[test]
