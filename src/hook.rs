@@ -40,17 +40,17 @@ impl Operation {
     /// Whether this operation fires for a given package event.
     pub fn fires_for(&self, event: &crate::trigger::TransactionEvent) -> bool {
         use crate::trigger::TransactionEvent as E;
-        match (self, event) {
-            (Self::PreTransaction, E::PreTransaction { .. }) => true,
-            (Self::PostTransaction, E::PostTransaction { .. }) => true,
-            (Self::PreUpgrade, E::Upgrade { .. }) => true,
-            (Self::PostUpgrade, E::Upgrade { .. }) => true,
-            (Self::PreInstall, E::Install { .. }) => true,
-            (Self::PostInstall, E::Install { .. }) => true,
-            (Self::PreRemove, E::Remove { .. }) => true,
-            (Self::PostRemove, E::Remove { .. }) => true,
-            _ => false,
-        }
+        matches!(
+            (self, event),
+            (Self::PreTransaction, E::PreTransaction { .. })
+                | (Self::PostTransaction, E::PostTransaction { .. })
+                | (Self::PreUpgrade, E::Upgrade { .. })
+                | (Self::PostUpgrade, E::Upgrade { .. })
+                | (Self::PreInstall, E::Install { .. })
+                | (Self::PostInstall, E::Install { .. })
+                | (Self::PreRemove, E::Remove { .. })
+                | (Self::PostRemove, E::Remove { .. })
+        )
     }
 }
 

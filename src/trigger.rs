@@ -6,15 +6,36 @@ use crate::hook::Hook;
 #[derive(Debug, Clone)]
 pub enum TransactionEvent {
     /// Before a transaction.
-    PreTransaction { packages: Vec<String> },
+    PreTransaction {
+        /// Affected package names.
+        packages: Vec<String>,
+    },
     /// After a transaction.
-    PostTransaction { packages: Vec<String> },
+    PostTransaction {
+        /// Affected package names.
+        packages: Vec<String>,
+    },
     /// Package install.
-    Install { pkgname: String, files: Vec<String> },
+    Install {
+        /// Package name.
+        pkgname: String,
+        /// Installed file paths.
+        files: Vec<String>,
+    },
     /// Package upgrade.
-    Upgrade { pkgname: String, files: Vec<String> },
+    Upgrade {
+        /// Package name.
+        pkgname: String,
+        /// Upgraded file paths.
+        files: Vec<String>,
+    },
     /// Package remove.
-    Remove { pkgname: String, files: Vec<String> },
+    Remove {
+        /// Package name.
+        pkgname: String,
+        /// Removed file paths.
+        files: Vec<String>,
+    },
 }
 
 /// Check if a hook's trigger matches an event (including Target filtering).
