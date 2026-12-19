@@ -1,6 +1,6 @@
 ---
 name: sigmaos-pacman-hooks-maintenance
-description: Maintain SigmaOS-pacman-hooks (system): Pacman hooks component for SigmaOS
+description: "Maintain SigmaOS-pacman-hooks (system): Pacman hooks component for SigmaOS"
 ---
 
 # SigmaOS-pacman-hooks Maintenance & Parity Skill
