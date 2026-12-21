@@ -3,7 +3,7 @@ name = "SigmaOS-pacman-hooks"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Pacman hooks component for SigmaOS"
+description = "pacman hook scripts - install/upgrade transaction triggers"
 upstream = ["https://github.com/archlinux/pacman"]
 
 [contract]
