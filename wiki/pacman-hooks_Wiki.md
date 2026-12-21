@@ -1,6 +1,6 @@
 # SigmaOS-pacman-hooks Component Wiki
 
-Pacman hooks component for SigmaOS
+pacman hook scripts - install/upgrade transaction triggers
 
 ## Component contract
 
