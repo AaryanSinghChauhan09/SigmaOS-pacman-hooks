@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-pacman-hooks` code, tests, manifests,
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "hook-parse", "trigger-match", "exec-plan" |
 | **Depends on** | "SigmaOS-system" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented & Tested
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test: 6 tests pass (hook parse, trigger match, exec plan)
+- **Next Milestone:** Hardware and runtime integration
+- **CI Workflows:** ci.yml, component-ci.yml, test.yml
+- **Git State:** `main` @ 5ac42d2; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
