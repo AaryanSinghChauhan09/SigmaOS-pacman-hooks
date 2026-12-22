@@ -4,7 +4,7 @@ pacman hook scripts - install/upgrade transaction triggers
 
 ## Component contract
 
-- **Provides:** hook-parse, trigger-match, exec-plan
+- **Provides:** `hook-parse`, `trigger-match`, `exec-plan`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
