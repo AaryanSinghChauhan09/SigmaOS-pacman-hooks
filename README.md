@@ -1,6 +1,6 @@
 # SigmaOS-pacman-hooks
 
-- **Description:** Pacman hooks component for SigmaOS
+- **Description:** pacman hook scripts - install/upgrade transaction triggers
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 6 source file(s), ~510 non-empty LOC
 - **Tests:** `tests/` present

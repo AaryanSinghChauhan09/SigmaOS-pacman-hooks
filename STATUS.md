@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Pacman hooks component for SigmaOS
+- **Description:** pacman hook scripts - install/upgrade transaction triggers
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-pacman-hooks` · Version `0.1.0` · Kind `package_hooks` · Category `Package Management`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
