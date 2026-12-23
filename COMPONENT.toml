@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "pacman hook scripts - install/upgrade transaction triggers"
+license = "GPL-3.0-or-later"
 upstream = ["https://gitlab.archlinux.org/pacman/pacman"]
 
 [contract]
